@@ -239,6 +239,35 @@
     .deck-card.is-external { border-color: rgba(226,166,59,.7) !important; }
     /* agenda table on cover */
     section[data-deck="meeting"] table tbody tr:nth-child(odd) { background: transparent; }
+    /* cover agenda: larger, easier to read */
+    .cover-agenda > div:first-child { padding: .9rem 1.4rem !important; }
+    .cover-agenda > div:first-child > div { font-size: 1.2rem !important; }
+    .cover-agenda table { font-size: 1.1rem !important; }
+    .cover-agenda th, .cover-agenda td { padding: .7rem 1.2rem !important; }
+    .cover-agenda td .text-slate-600 { font-size: 1rem !important; }
+    @media (max-width: 639px) { .cover-agenda table { font-size: 1rem !important; } .cover-agenda th, .cover-agenda td { padding: .55rem .7rem !important; } }
+    /* presentation mode cover: black backdrop, title + key info only */
+    html.presenting section[data-deck="meeting"] > div { min-height: calc(100vh - 40px); display: flex; align-items: center; justify-content: center; background: #000 !important; border-radius: 0; }
+    html.presenting section[data-deck="meeting"] > div > img { opacity: .28 !important; }
+    html.presenting section[data-deck="meeting"] .bg-gradient-to-br { background-image: radial-gradient(ellipse at center, rgba(0,0,0,.25) 0%, rgba(0,0,0,.82) 62%, #000 100%) !important; }
+    html.presenting section[data-deck="meeting"] > div > .relative.z-10 { max-width: 1240px; margin: 0 auto; text-align: center; }
+    html.presenting section[data-deck="meeting"] h1 { font-size: clamp(2.2rem, 4.6vw, 4.2rem) !important; margin-bottom: 1.5rem !important; }
+    html.presenting section[data-deck="meeting"] .flex-wrap { justify-content: center; }
+    html.presenting section[data-deck="meeting"] .cover-agenda { display: none; }
+    html.presenting section[data-deck="meeting"] p.max-w-6xl { margin-left: auto; margin-right: auto; max-width: 62rem; font-size: 1.1rem; margin-bottom: 2rem; }
+    .cover-br { display: none; }
+    html.presenting .cover-br { display: inline; }
+    html.presenting section[data-deck="meeting"] > div { padding-top: 3.5rem !important; }
+    html.presenting section[data-deck="meeting"] .deck-card { padding: .65rem .9rem !important; }
+    html.presenting section[data-deck="meeting"] .deck-card p { font-size: .8rem; line-height: 1.35; }
+    html.presenting section[data-deck="meeting"] .deck-card h2 { font-size: 1rem; }
+    html.presenting section[data-deck="meeting"] .cover-desc { display: none; }
+    html.presenting section[data-deck="meeting"] > div { padding: 1.5rem 2rem !important; }
+    html.presenting section[data-deck="meeting"] h1 { font-size: clamp(2rem, 3.8vw, 3.5rem) !important; margin-bottom: 1.1rem !important; }
+    html.presenting section[data-deck="meeting"] p.max-w-6xl { font-size: 1.25rem; margin-bottom: 1.4rem; }
+    html.presenting section[data-deck="meeting"] .deck-card p { font-size: .9rem; }
+    html.presenting section[data-deck="meeting"] .deck-card h2 { font-size: 1.1rem; }
+    html.presenting section[data-deck="meeting"] .deck-card { min-height: 0; background: rgba(255,255,255,.04) !important; }
 
     /* ===== slide dock + responsive ===== */
     body { padding-bottom: 28px; }
@@ -264,7 +293,8 @@
     html.presenting header:hover, html.presenting header:focus-within { transform: translateY(0); }
     html.presenting header::after { content: ''; position: absolute; left: 0; right: 0; bottom: -12px; height: 12px; }
     html.presenting main { padding-top: .75rem !important; padding-bottom: .5rem !important; }
-    html.presenting body { padding-bottom: 22px; }
+    html.presenting body { padding-bottom: 0; }
+    html.presenting section[data-deck="meeting"] > div { min-height: calc(100vh - 28px) !important; }
     html { scroll-padding-top: 8rem; }
     img { max-width: 100%; }
     table { max-width: 100%; }
@@ -381,7 +411,7 @@
         <div class="relative z-10 w-full">
           <!-- Meeting Title First -->
           <h1 class="text-3xl sm:text-4xl lg:text-[3.1rem] font-bold w-full tracking-normal mb-4">
-            การประชุมหารือการขับเคลื่อน<span class="text-gold-400">แผนระดับชาติด้านสิทธิในสิ่งแวดล้อมที่ดี</span>
+            การประชุมหารือการขับเคลื่อน<br class="cover-br"><span class="text-gold-400">แผนระดับชาติด้านสิทธิในสิ่งแวดล้อมที่ดี</span>
           </h1>
 
           <!-- Date & Venue Immediately Below Title -->
@@ -397,11 +427,11 @@
           </div>
 
           <p class="text-base sm:text-lg text-white/90 max-w-6xl leading-[1.75] mb-6">
-            <strong>ประธานในที่ประชุม:</strong> นางสาวศยามล ไกยูรวงศ์ กรรมการสิทธิมนุษยชนแห่งชาติ &nbsp;•&nbsp; เวทีแลกเปลี่ยนความคิดเห็นระหว่างหน่วยงานเพื่อขับเคลื่อนแผนระดับชาติและพิจารณาแนวทางการผนวกสิทธิในสิ่งแวดล้อมที่ดีเข้าสู่แผนสิทธิมนุษยชนแห่งชาติ และแผนปฏิบัติการระดับชาติว่าด้วยธุรกิจกับสิทธิมนุษยชน (NAP)
+            <strong>ประธานในที่ประชุม:</strong> นางสาวศยามล ไกยูรวงศ์ กรรมการสิทธิมนุษยชนแห่งชาติ <span class="cover-desc">&nbsp;•&nbsp; เวทีแลกเปลี่ยนความคิดเห็นระหว่างหน่วยงานเพื่อขับเคลื่อนแผนระดับชาติและพิจารณาแนวทางการผนวกสิทธิในสิ่งแวดล้อมที่ดีเข้าสู่แผนสิทธิมนุษยชนแห่งชาติ และแผนปฏิบัติการระดับชาติว่าด้วยธุรกิจกับสิทธิมนุษยชน (NAP)</span>
           </p>
 
           <!-- Agenda Table Directly on Cover -->
-          <div class="bg-white/95 text-[#1C2522] rounded-2xl border border-white/30 shadow-lg overflow-hidden mb-6">
+          <div class="cover-agenda bg-white/95 text-[#1C2522] rounded-2xl border border-white/30 shadow-lg overflow-hidden mb-6">
             <div class="bg-forest-900 text-white px-5 py-3 flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2 text-sm sm:text-base font-bold">
                 <i data-lucide="clock" class="w-4 h-4 text-gold-400"></i>
@@ -2905,14 +2935,15 @@
       const sec = document.querySelector(".slide-section.active"); if (!sec) return;
       sec.style.zoom = "";
       document.documentElement.classList.toggle("presenting", !!document.fullscreenElement);
-      if (!document.fullscreenElement) return;
+      if (!document.fullscreenElement || activeDeck === "meeting") return;
       const avail = innerHeight - 40;
       let z = 1;
       while (z > 0.5 && sec.getBoundingClientRect().height > avail) { z = Math.round((z - 0.04) * 100) / 100; sec.style.zoom = z; }
       window.scrollTo(0, 0);
     }
     function fitSoon() { setTimeout(fitSlide, 60); setTimeout(fitSlide, 450); }
-    document.addEventListener("fullscreenchange", fitSoon);
+    document.addEventListener("fullscreenchange", () => { document.documentElement.classList.toggle("presenting", !!document.fullscreenElement); fitSoon(); });
+    document.addEventListener("webkitfullscreenchange", () => { document.documentElement.classList.toggle("presenting", !!(document.fullscreenElement || document.webkitFullscreenElement)); fitSoon(); });
     window.addEventListener("resize", fitSoon);
     function toggleFullscreen() {
       if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
