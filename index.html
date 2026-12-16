@@ -218,7 +218,7 @@
     .text-purple-900, .text-teal-900, .text-amber-900 { color: #5A3E0B !important; }
     /* header */
     header { box-shadow: none !important; }
-    #tab-meeting, #tab-excel, #tab-nhrct { border-radius: 4px !important; }
+    #tab-meeting, #tab-excel, #tab-nhrct, #tab-screen { border-radius: 4px !important; }
     /* covers: keep photos, replace the glossy gradient with a plain reading scrim */
     section[data-slide="1"] .bg-gradient-to-br,
     section[data-slide="1"] .bg-gradient-to-tr { background-image: linear-gradient(90deg, rgba(13,33,26,.93) 0%, rgba(13,33,26,.8) 60%, rgba(13,33,26,.6) 100%) !important; }
@@ -255,12 +255,75 @@
     .cover-qr img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
     .cover-qr span { display: block; margin-top: .25rem; font-size: .78rem; font-weight: 600; color: #143127; }
     html.presenting .cover-qr { width: 138px; right: 1.5rem; bottom: 1.25rem; }
-    html.presenting section[data-deck="meeting"] .lg\:grid-cols-3 { margin-right: 168px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    html.presenting section[data-deck="meeting"] .lg\:grid-cols-4 { margin-right: 168px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
     html.presenting section[data-deck="meeting"] > div > .relative.z-10 { max-width: 1240px; }
     @media (max-width: 767px) { .cover-qr { display: none; } }
     .slide-link-btn { display: inline-flex; align-items: center; gap: .4rem; margin-top: .45rem; padding: .4rem .85rem; border-radius: 6px; background: #1E5B45; color: #fff !important; font-size: .9rem; font-weight: 600; text-decoration: none !important; border: 1px solid #1E5B45; }
     .slide-link-btn:hover { background: #E2A63B; border-color: #E2A63B; color: #0D211A !important; }
     .slide-link-btn:focus-visible { outline: 3px solid #E2A63B; outline-offset: 2px; }
+    /* ฉบับที่ 3: ตารางคัดกรองประเด็นยุทธศาสตร์ */
+    .i-badge { flex: 0 0 auto; min-width: 2.6rem; text-align: center; font-weight: 700; font-size: .9rem; color: #143127; background: #F5DFB0; border-radius: 5px; padding: .2rem .55rem; font-variant-numeric: tabular-nums; }
+    .scr-kicker { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .04em; color: #B7791F; }
+    .scr-kicker.light { color: #F5DFB0; }
+    .scr-hero { background: #143127; color: #fff; border-radius: 12px; padding: 2rem 2.2rem; margin-bottom: 1.1rem; }
+    .scr-hero h2 { font-family: 'Bai Jamjuree', sans-serif; font-size: clamp(1.7rem, 3.2vw, 2.7rem); font-weight: 700; line-height: 1.3; margin: .5rem 0 .6rem; }
+    .scr-hero h2 span { color: #E2A63B; }
+    .scr-meta { display: inline-block; background: #E2A63B; color: #0D211A; font-weight: 700; font-size: .95rem; padding: .25rem .8rem; border-radius: 5px; margin-bottom: .9rem; }
+    .scr-intro { font-size: .98rem; line-height: 1.75; color: rgba(255,255,255,.88); max-width: 62rem; }
+    .scr-groups { columns: 2; column-gap: .8rem; }
+    .scr-group { break-inside: avoid; margin-bottom: .8rem; background: #fff; border: 1px solid #e3dcc7; border-radius: 10px; padding: .85rem 1rem 1rem; }
+    .scr-gh { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .7rem; padding-bottom: .5rem; margin-bottom: .55rem; border-bottom: 2px solid #143127; }
+    .scr-gn { font-weight: 700; color: #B7791F; font-size: .9rem; }
+    .scr-gt { font-weight: 700; color: #143127; font-size: 1.05rem; flex: 1 1 auto; }
+    .scr-gc { font-size: .8rem; color: #6b756f; }
+    .scr-gitems { display: grid; gap: .35rem; }
+    .scr-jump { display: flex; align-items: center; gap: .65rem; text-align: left; width: 100%; padding: .5rem .6rem; border-radius: 6px; border: 1px solid transparent; background: #F6F1E4; color: #143127; font-size: .95rem; line-height: 1.4; cursor: pointer; }
+    .scr-jump:hover { background: #fff; border-color: #1E5B45; }
+    .scr-jump:focus-visible { outline: 3px solid #E2A63B; outline-offset: 1px; }
+    .scr-head { margin-bottom: .9rem; }
+    .scr-title { display: flex; align-items: flex-start; gap: .8rem; margin-top: .35rem; font-family: 'Bai Jamjuree', sans-serif; font-size: clamp(1.4rem, 2.4vw, 2rem); font-weight: 700; line-height: 1.35; color: #143127; }
+    .scr-title .i-badge { margin-top: .3rem; font-size: 1rem; }
+    .scr-grid { display: grid; gap: .9rem; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: start; }
+    .scr-col { display: grid; gap: .9rem; }
+    .scr-card { background: #fff; border: 1px solid #e3dcc7; border-radius: 10px; padding: 1rem 1.2rem 1.1rem; }
+    .scr-card.plan { background: #F6F1E4; border-color: #e8dec0; }
+    .scr-card.prop { border-left: 4px solid #1E5B45; }
+    .scr-card.gap { border-left: 4px solid #E2A63B; }
+    .scr-card h4 { font-size: .9rem; font-weight: 700; margin-bottom: .4rem; color: #8a6414; }
+    .scr-card.prop h4 { color: #1E5B45; }
+    .scr-card.plan h4 { color: #143127; margin-bottom: .6rem; }
+    .scr-card p { font-size: 1rem; line-height: 1.75; color: #2b3732; }
+    .scr-card ol, .scr-card ul { margin: .45rem 0 0; padding: 0; display: grid; gap: .55rem; list-style: none; }
+    .scr-card ol { counter-reset: n; }
+    .scr-card ol li { counter-increment: n; position: relative; padding-left: 2.1rem; font-size: 1rem; line-height: 1.7; color: #2b3732; }
+    .scr-card ol li::before { content: counter(n); position: absolute; left: 0; top: .2rem; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: #1E5B45; color: #fff; font-size: .82rem; font-weight: 700; display: grid; place-items: center; }
+    .scr-card ul li { position: relative; padding-left: 1.2rem; font-size: .96rem; line-height: 1.65; color: #2b3732; }
+    .scr-card ul li::before { content: ''; position: absolute; left: .1rem; top: .72em; width: .46rem; height: .46rem; border-radius: 50%; background: #E2A63B; }
+    a.plan-link { color: #1E5B45; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+    a.plan-link:hover { color: #B7791F; }
+    a.plan-link:focus-visible { outline: 3px solid #E2A63B; outline-offset: 2px; }
+    @media (max-width: 1023px) { .scr-grid { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 767px) { .scr-groups { columns: 1; } .scr-hero { padding: 1.3rem 1.1rem; } }
+    html.presenting .scr-intro { display: none; }
+    html.presenting .scr-hero { padding: 1.1rem 1.6rem; margin-bottom: .7rem; }
+    html.presenting .scr-hero h2 { margin-bottom: .4rem; }
+    html.presenting .scr-meta { margin-bottom: 0; }
+    .scr-extra { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; background: #143127; color: #fff; border-radius: 10px; padding: .8rem 1.1rem; }
+    .scr-extra b { color: #F5DFB0; font-size: 1rem; flex: 1 1 14rem; }
+    .scr-extra button { background: #E2A63B; color: #0D211A; font-weight: 700; font-size: .92rem; padding: .45rem 1rem; border-radius: 6px; border: 0; cursor: pointer; }
+    .scr-extra button:hover { background: #F5DFB0; }
+    .scr-card .lead { font-weight: 700; color: #143127; }
+    .scr-grid.even { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .scr-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .scr-card.top { border-left: 4px solid #1E5B45; }
+    .scr-card h3 { font-size: 1.08rem; font-weight: 700; line-height: 1.5; color: #143127; margin-bottom: .55rem; }
+    .scr-card ul ul { margin-top: .5rem; }
+    .scr-card.top > ul > li { font-size: .98rem; }
+    .scr-note { font-size: 1rem; line-height: 1.75; color: #2b3732; background: #F6F1E4; border-left: 4px solid #E2A63B; padding: .8rem 1.1rem; border-radius: 0 8px 8px 0; margin-bottom: .9rem; }
+    .scr-sec { display: block; width: 100%; text-align: left; margin-top: .5rem; padding: .85rem 1.1rem; background: #fff; border: 1px solid #e3dcc7; border-radius: 10px; font-size: 1.05rem; font-weight: 700; color: #143127; cursor: pointer; }
+    .scr-sec:hover { border-color: #1E5B45; background: #F6F1E4; }
+    .scr-sec:focus-visible { outline: 3px solid #E2A63B; outline-offset: 2px; }
+    @media (max-width: 1023px) { .scr-grid.even, .scr-grid.three { grid-template-columns: minmax(0, 1fr); } }
     .cover-br { display: none; }
     html.presenting .cover-br { display: inline; }
     html.presenting section[data-deck="meeting"] > div { padding-top: 3.5rem !important; }
@@ -314,8 +377,8 @@
       #slide-dock button { min-width: 0; flex: 1 1 0; padding: 0 .6rem; }
       #dock-info { flex: 0 0 72px; min-width: 0; }
       #dock-bar { display: none; }
-      #tab-meeting, #tab-excel, #tab-nhrct { white-space: nowrap; flex: 0 0 auto; }
-      #tab-meeting, #tab-excel, #tab-nhrct { max-width: 78vw; overflow: hidden; text-overflow: ellipsis; }
+      #tab-meeting, #tab-excel, #tab-nhrct, #tab-screen { white-space: nowrap; flex: 0 0 auto; }
+      #tab-meeting, #tab-excel, #tab-nhrct, #tab-screen { max-width: 78vw; overflow: hidden; text-overflow: ellipsis; }
       #tab-meeting { max-width: none; }
       #tab-meeting + #tab-excel, #tab-meeting ~ button { flex-shrink: 0; }
       header .flex-wrap { flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; }
@@ -395,6 +458,10 @@
         <button id="tab-nhrct" type="button" onclick="switchDeck('nhrct')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition bg-forest-800/80 text-white/85 hover:bg-forest-700 hover:text-white border border-forest-700">
           <i data-lucide="file-text" class="w-4 h-4 text-gold-300"></i>
           <span>ฉบับที่ 2: ข้อคิดเห็นฉบับสมบูรณ์ สำนักงาน กสม. (14 สไลด์)</span>
+        </button>
+        <button id="tab-screen" type="button" onclick="switchDeck('screen')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition bg-forest-800/80 text-white/85 hover:bg-forest-700 hover:text-white border border-forest-700">
+          <i data-lucide="list-checks" class="w-4 h-4 text-gold-300"></i>
+          <span>ฉบับที่ 3: สรุปประเด็นเสนอที่ควรบรรจุในแผนระดับชาติ (ฝ่ายเลขาเสนอ)</span>
         </button>
       </div>
     </div>
@@ -489,7 +556,7 @@
           </div>
 
           <!-- 3 Presentation Entry Cards -->
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <button type="button" onclick="switchDeck('excel', 1)" class="clickable-card deck-card bg-white/10 border border-white/25">
               <div>
                 <div class="flex items-center justify-between"><span class="deck-no">เอกสารประกอบที่ 1</span><i data-lucide="layers" class="w-5 h-5 text-gold-300"></i></div>
@@ -506,6 +573,15 @@
                 <p>สังเคราะห์จากเวที 20–21 ส.ค. 2569 (ผู้เข้าร่วมประมาณ 110 คน) ครบทั้ง 32 แผนชาติ ตารางวิเคราะห์ช่องว่าง แนวปฏิบัติ ข้อเสนอแนะ ตัวชี้วัด และคำมั่นของ กสม.</p>
               </div>
               <div class="deck-go"><span>เปิดสไลด์ฉบับที่ 2 (14 สไลด์)</span><i data-lucide="arrow-right" class="w-4 h-4"></i></div>
+            </button>
+
+            <button type="button" onclick="switchDeck('screen', 1)" class="clickable-card deck-card bg-white/10 border border-white/25">
+              <div>
+                <div class="flex items-center justify-between"><span class="deck-no">เอกสารประกอบที่ 3</span><i data-lucide="list-checks" class="w-5 h-5 text-gold-300"></i></div>
+                <h2>สรุปประเด็นเสนอที่ควรบรรจุในแผนระดับชาติ (ฝ่ายเลขาเสนอ)</h2>
+                <p>ช่องว่างและสถานการณ์ ข้อเสนอเพื่อพิจารณา และแผนระดับชาติ/หน่วยงานเจ้าภาพ พร้อมลิงก์เอกสารต้นทาง</p>
+              </div>
+              <div class="deck-go"><span>เปิดสไลด์ฉบับที่ 3 (15 สไลด์)</span><i data-lucide="arrow-right" class="w-4 h-4"></i></div>
             </button>
 
             <a href="https://environment-day-88061.web.app/" target="_blank" rel="noopener noreferrer" class="clickable-card deck-card is-external bg-white/10 border border-white/25 no-underline text-white">
@@ -1255,6 +1331,212 @@
             <i data-lucide="file-text" class="w-4 h-4 text-gold-300"></i> สลับดูฉบับ กสม.
           </button>
         </div>
+      </div>
+    </section>
+
+    <!-- SCREEN DECK SLIDE 1: COVER -->
+    <section class="slide-section" data-deck="screen" data-slide="1">
+      <div class="scr-hero">
+        <span class="scr-kicker light">ฉบับที่ 3 • ฝ่ายเลขาเสนอ • สถานะข้อมูล ณ ธันวาคม 2569</span>
+        <h2>สรุปประเด็นเสนอที่ควรบรรจุในแผนระดับชาติ<br><span>(ฝ่ายเลขาเสนอ)</span></h2>
+        <p class="scr-meta">ตารางคัดกรอง 5 กลุ่ม 14 ประเด็น</p>
+        <p class="scr-intro">สังเคราะห์จากปฏิญญาอาเซียนว่าด้วยสิทธิในสิ่งแวดล้อมที่ปลอดภัย สะอาด ดีต่อสุขภาพ และยั่งยืน (AERD — รับรองในการประชุมสุดยอดอาเซียน ครั้งที่ 47 เมื่อวันที่ 26 ตุลาคม 2568), แบบสอบถาม AICHR และข้อคิดเห็นจากการประชุมเชิงปฏิบัติการระดับชาติ (สถานะข้อมูล ณ ธันวาคม 2569) เพื่อใช้เสนอต่อที่ประชุมพิจารณาจัดทำข้อเสนอเชิงนโยบายเข้าสู่กระบวนการยกร่างแผนพัฒนาเศรษฐกิจและสังคมแห่งชาติ ฉบับที่ 14 และแผนระดับชาติรอบปี พ.ศ. 2571–2575</p>
+      </div>
+      <div class="scr-groups"><div class="scr-group"><div class="scr-gh"><span class="scr-gn">กลุ่มที่ 1</span><span class="scr-gt">โครงสร้างและการรับรองภาพรวม</span><span class="scr-gc">1 ประเด็น</span></div><div class="scr-gitems"><button type="button" class="scr-jump" onclick="goToSlide(2)"><span class="i-badge">1.1</span><span>บรรจุแนวคิดฐานสิทธิ (Rights-Based Approach) และรับรองสิทธิในสิ่งแวดล้อมที่ดี</span></button></div></div><div class="scr-group"><div class="scr-gh"><span class="scr-gn">กลุ่มที่ 2</span><span class="scr-gt">องค์ประกอบเชิงเนื้อหา</span><span class="scr-gc">6 ประเด็น</span></div><div class="scr-gitems"><button type="button" class="scr-jump" onclick="goToSlide(3)"><span class="i-badge">2.1</span><span>อากาศสะอาด</span></button><button type="button" class="scr-jump" onclick="goToSlide(4)"><span class="i-badge">2.2</span><span>สภาพภูมิอากาศที่ปลอดภัย</span></button><button type="button" class="scr-jump" onclick="goToSlide(5)"><span class="i-badge">2.3</span><span>การเข้าถึงน้ำสะอาดและการสุขาภิบาลที่ปลอดภัย</span></button><button type="button" class="scr-jump" onclick="goToSlide(6)"><span class="i-badge">2.4</span><span>อาหารที่ดีต่อสุขภาพและผลิตอย่างยั่งยืน</span></button><button type="button" class="scr-jump" onclick="goToSlide(7)"><span class="i-badge">2.5</span><span>สิ่งแวดล้อมที่ปลอดจากสารพิษ</span></button><button type="button" class="scr-jump" onclick="goToSlide(8)"><span class="i-badge">2.6</span><span>ความหลากหลายทางชีวภาพและระบบนิเวศที่ดี</span></button></div></div><div class="scr-group"><div class="scr-gh"><span class="scr-gn">กลุ่มที่ 3</span><span class="scr-gt">องค์ประกอบเชิงกระบวนการ</span><span class="scr-gc">5 ประเด็น</span></div><div class="scr-gitems"><button type="button" class="scr-jump" onclick="goToSlide(9)"><span class="i-badge">3.1</span><span>การเข้าถึงข้อมูลข่าวสาร</span></button><button type="button" class="scr-jump" onclick="goToSlide(10)"><span class="i-badge">3.2</span><span>การมีส่วนร่วมในกระบวนการตัดสินใจ</span></button><button type="button" class="scr-jump" onclick="goToSlide(11)"><span class="i-badge">3.3</span><span>การเข้าถึงความยุติธรรมและการเยียวยา</span></button><button type="button" class="scr-jump" onclick="goToSlide(12)"><span class="i-badge">3.4</span><span>การคุ้มครองนักปกป้องสิทธิมนุษยชนด้านสิ่งแวดล้อม (EHRDs)</span></button><button type="button" class="scr-jump" onclick="goToSlide(13)"><span class="i-badge">3.5</span><span>การให้ความรู้และความตระหนักรู้</span></button></div></div><div class="scr-group"><div class="scr-gh"><span class="scr-gn">กลุ่มที่ 4</span><span class="scr-gt">การคุ้มครองกลุ่มที่อยู่ในสถานการณ์เปราะบาง</span><span class="scr-gc">1 ประเด็น</span></div><div class="scr-gitems"><button type="button" class="scr-jump" onclick="goToSlide(14)"><span class="i-badge">4.1</span><span>คุ้มครองกลุ่มที่อยู่ในสถานการณ์เปราะบาง</span></button></div></div><div class="scr-group"><div class="scr-gh"><span class="scr-gn">กลุ่มที่ 5</span><span class="scr-gt">ความรับผิดชอบของภาคธุรกิจ</span><span class="scr-gc">1 ประเด็น</span></div><div class="scr-gitems"><button type="button" class="scr-jump" onclick="goToSlide(15)"><span class="i-badge">5.1</span><span>ยกระดับความรับผิดชอบภาคธุรกิจและสถาบันการเงิน</span></button></div></div></div>
+    </section>
+    <section class="slide-section" data-deck="screen" data-slide="2">
+      <div class="scr-head">
+        <span class="scr-kicker">2 • กลุ่มที่ 1: โครงสร้างและการรับรองภาพรวม</span>
+        <h2 class="scr-title"><span class="i-badge">1.1</span><span>บรรจุแนวคิดฐานสิทธิ (Rights-Based Approach) และรับรองสิทธิในสิ่งแวดล้อมที่ดี</span></h2>
+      </div>
+      <div class="scr-grid">
+        <div class="scr-col">
+          <div class="scr-card gap"><h4>ช่องว่างเชิงโครงสร้าง</h4><p>แผนระดับชาติปัจจุบันยังเน้นมุมมองเทคนิคและเศรษฐกิจเป็นหลัก ไม่ได้วางประชาชนเป็น "ผู้ทรงสิทธิ" (Rights-holders) ขณะที่รัฐธรรมนูญ พ.ศ. 2560 (มาตรา 43(2), มาตรา 50(8)) และ พ.ร.บ. คุ้มครองผู้บริโภค พ.ศ. 2522 ยังไม่รับรองสิทธิในสิ่งแวดล้อมที่ดีและสิทธิการบริโภคที่ยั่งยืนในฐานะสิทธิอิสระ ส่วนแผนสิทธิมนุษยชนแห่งชาติ ฉบับที่ 5 (พ.ศ. 2566–2570) ยังจัดประเด็นสิ่งแวดล้อมเป็นเพียงส่วนย่อยในด้านการเมืองการปกครอง</p></div>
+          <div class="scr-card prop"><h4>ข้อเสนอเพื่อพิจารณา</h4><ol><li>บรรจุแนวคิดฐานสิทธิ (RBA) เป็นหลักการนำในแผนพัฒนาฯ ฉบับที่ 14 โดยฟื้นฟูและไม่ลดทอนสิทธิชุมชนตามแนวทางรัฐธรรมนูญ พ.ศ. 2540/2550</li><li>แยก "สิทธิในสิ่งแวดล้อมที่ดี" เป็นหมวดหรือกลุ่มเป้าหมายเฉพาะในแผนสิทธิมนุษยชนแห่งชาติ ฉบับที่ 6</li><li>เชื่อมโยงตัวชี้วัดสิทธิสิ่งแวดล้อมเข้ากับระบบงบประมาณบูรณาการ</li></ol></div>
+        </div>
+        <div class="scr-card plan"><h4>แผนระดับชาติเป้าหมายหลัก และหน่วยงานเจ้าภาพ</h4><ul><li><a class="plan-link" href="https://www.nesdc.go.th/wp-content/uploads/2026/10/PPT-%E0%B8%A3%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B8%81%E0%B8%A3%E0%B8%AD%E0%B8%9A%E0%B9%81%E0%B8%9C%E0%B8%99%E0%B8%9E%E0%B8%B1%E0%B8%92%E0%B8%99%E0%B8%B2%E0%B8%AF-14-%E0%B8%AA%E0%B8%A1%E0%B8%8A-F-1.pdf" target="_blank" rel="noopener noreferrer">ร่างกรอบแผนพัฒนาเศรษฐกิจและสังคมแห่งชาติ ฉบับที่ 14</a> (สศช.)</li><li><a class="plan-link" href="https://eqmplatform.onep.go.th/public-plan/detail/1022" target="_blank" rel="noopener noreferrer">แผนแม่บทภายใต้ยุทธศาสตร์ชาติ ประเด็นที่ 18 การเติบโตอย่างยั่งยืน พ.ศ. 2566–2580</a> (สศช. — แผนปฏิบัติการของทุกหน่วยงานต้องสอดคล้อง)</li><li>ร่างแผนสิทธิมนุษยชนแห่งชาติ ฉบับที่ 6 (ต่อยอดจาก <a class="plan-link" href="https://www.dop.go.th/download/laws/th1735029965-862_0.pdf?v=2" target="_blank" rel="noopener noreferrer">ฉบับที่ 5 พ.ศ. 2566–2570</a>) (กรมคุ้มครองสิทธิและเสรีภาพ)</li><li><a class="plan-link" href="https://www.onep.go.th/ebook/spd/env-plan-policy-2560-2580.pdf" target="_blank" rel="noopener noreferrer">นโยบายและแผนการส่งเสริมและรักษาคุณภาพสิ่งแวดล้อมแห่งชาติ พ.ศ. 2560–2580</a> (สผ.)</li></ul></div>
+      </div>
+    </section>
+
+    <section class="slide-section" data-deck="screen" data-slide="3">
+      <div class="scr-head">
+        <span class="scr-kicker">3 • กลุ่มที่ 2: องค์ประกอบเชิงเนื้อหา</span>
+        <h2 class="scr-title"><span class="i-badge">2.1</span><span>อากาศสะอาด</span></h2>
+      </div>
+      <div class="scr-grid">
+        <div class="scr-col">
+          <div class="scr-card gap"><h4>ช่องว่างและสถานการณ์</h4><p>มลพิษ PM2.5 ลดอายุขัยเฉลี่ยคนไทย 1–2 ปี (และ 2–3 ปีในภาคเหนือ) แม้ร่าง พ.ร.บ. บริหารจัดการเพื่ออากาศสะอาดฯ จะผ่านความเห็นชอบจากวุฒิสภาแล้วเมื่อ 30 พ.ย. 2569 แต่กฎหมายเดิมยังแยกส่วนตามแหล่งกำเนิด ค่ามาตรฐานอากาศของไทยยังต่ำกว่าเกณฑ์องค์การอนามัยโลก (WHO) และพบความเสี่ยงการแทรกแซงเชิงนโยบายจากกลุ่มทุน (State Capture) ในคณะกรรมการตามกฎหมาย</p></div>
+          <div class="scr-card prop"><h4>ข้อเสนอเพื่อพิจารณา</h4><ol><li>เร่งจัดทำกฎหมายลำดับรองและจัดสรรงบประมาณรองรับ พ.ร.บ. อากาศสะอาดฯ บนหลักสิทธิมนุษยชนและหลักผู้ก่อมลพิษเป็นผู้จ่าย (PPP)</li><li>บังคับใช้ระบบตรวจสอบย้อนกลับ (Traceability) สินค้าเกษตรปลอดการเผาตลอดห่วงโซ่อุปทาน (ข้าวโพด อ้อย มันสำปะหลัง) ทั้งในประเทศและนำเข้า</li><li>กำหนดกรอบเวลาปรับค่ามาตรฐานอากาศสู่เกณฑ์ WHO</li></ol></div>
+        </div>
+        <div class="scr-card plan"><h4>แผนระดับชาติเป้าหมายหลัก และหน่วยงานเจ้าภาพ</h4><ul><li><a class="plan-link" href="https://www.nesdc.go.th/wp-content/uploads/2026/10/PPT-%E0%B8%A3%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B8%81%E0%B8%A3%E0%B8%AD%E0%B8%9A%E0%B9%81%E0%B8%9C%E0%B8%99%E0%B8%9E%E0%B8%B1%E0%B8%92%E0%B8%99%E0%B8%B2%E0%B8%AF-14-%E0%B8%AA%E0%B8%A1%E0%B8%8A-F-1.pdf" target="_blank" rel="noopener noreferrer">ร่างกรอบแผนพัฒนาฯ ฉบับที่ 14</a> (สศช.)</li><li>กรอบนโยบาย/ยุทธศาสตร์ระดับประเทศและแผนปฏิบัติการในระดับพื้นที่ ตามพระราชบัญญัติบริหารจัดการเพื่ออากาศสะอาด</li><li><a class="plan-link" href="https://www.facebook.com/100066199316208/posts/1451921007024529/?rdid=ZQBmaKrKJg1N8l7B#" target="_blank" rel="noopener noreferrer">ร่างแผนปฏิบัติการแห่งชาติ (National Action Plan: NAP) ของประเทศไทย (พ.ศ. 2570–2573)</a> ภายใต้ OGP (โครงการแก้ไขปัญหา PM2.5 ในภาคเกษตรกรรมและภาคป่าไม้ จ.เชียงใหม่) (สำนักงาน ก.พ.ร.)</li><li><a class="plan-link" href="https://eqmplatform.onep.go.th/public-plan/detail/2068" target="_blank" rel="noopener noreferrer">แผนจัดการคุณภาพสิ่งแวดล้อม พ.ศ. 2571–2575</a> (อยู่ระหว่างจัดทำ ดู Roadmap) (สผ.)</li></ul></div>
+      </div>
+    </section>
+
+    <section class="slide-section" data-deck="screen" data-slide="4">
+      <div class="scr-head">
+        <span class="scr-kicker">4 • กลุ่มที่ 2: องค์ประกอบเชิงเนื้อหา</span>
+        <h2 class="scr-title"><span class="i-badge">2.2</span><span>สภาพภูมิอากาศที่ปลอดภัย</span></h2>
+      </div>
+      <div class="scr-grid">
+        <div class="scr-col">
+          <div class="scr-card gap"><h4>ช่องว่างและสถานการณ์</h4><p>ร่าง พ.ร.บ. การเปลี่ยนแปลงสภาพภูมิอากาศฯ และนโยบายลดก๊าซเรือนกระจก (NDC) ยังเน้นกลไกราคาคาร์บอนและตลาดเป็นหลัก ขาดมิติสิทธิมนุษยชน เสี่ยงเกิดการฟอกเขียว (Greenwashing) การแย่งชิงที่ดินทำกินจากโครงการปลูกป่าคาร์บอนเครดิต การผลักภาระลดก๊าซเรือนกระจกให้เกษตรกรรายย่อย และภาระค่าครองชีพด้านพลังงานของประชาชนรายได้น้อย</p></div>
+          <div class="scr-card prop"><h4>ข้อเสนอเพื่อพิจารณา</h4><ol><li>บรรจุหลักการเปลี่ยนผ่านที่เป็นธรรม (Just Transition) ในร่าง PDP 2026 และแผน NDC เพื่อให้ชุมชนเข้าถึงพลังงานสะอาดและรองรับแรงงานที่ได้รับผลกระทบ</li><li>กำหนดเกณฑ์กำกับโครงการคาร์บอนเครดิตที่เคารพสิทธิในที่ดินและหลัก FPIC</li><li>เพิ่มสัดส่วนงบประมาณการปรับตัวระดับพื้นที่ (NAP) บนฐานสิทธิมนุษยชน</li></ol></div>
+        </div>
+        <div class="scr-card plan"><h4>แผนระดับชาติเป้าหมายหลัก และหน่วยงานเจ้าภาพ</h4><ul><li>ร่างแผนพัฒนากำลังผลิตไฟฟ้า (PDP 2026) (ปรับปรุงจาก <a class="plan-link" href="https://www.eppo.go.th/information-services/advertise/news-eppo/%E0%B8%81%E0%B8%9A%E0%B8%87-%E0%B8%9C%E0%B9%88%E0%B8%B2%E0%B8%99%E0%B8%A3%E0%B9%88%E0%B8%B2%E0%B8%87-4-%E0%B9%81%E0%B8%9C%E0%B8%99%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%81%E0%B8%94%E0%B9%89%E0%B8%B2/" target="_blank" rel="noopener noreferrer">PDP 2018 Rev.1</a>) (สนพ.)</li><li><a class="plan-link" href="https://www.dcce.go.th/datacenter/6585/" target="_blank" rel="noopener noreferrer">แผนการปรับตัวต่อการเปลี่ยนแปลงสภาพภูมิอากาศแห่งชาติ (NAP)</a> (สส.)</li><li><a class="plan-link" href="https://www.dcce.go.th/datacenter/653/" target="_blank" rel="noopener noreferrer">แผนปฏิบัติการด้านการลดก๊าซเรือนกระจกของประเทศ ปี พ.ศ. 2564–2573</a> (สส.)</li><li><a class="plan-link" href="https://www.nesdc.go.th/wp-content/uploads/2026/10/PPT-%E0%B8%A3%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B8%81%E0%B8%A3%E0%B8%AD%E0%B8%9A%E0%B9%81%E0%B8%9C%E0%B8%99%E0%B8%9E%E0%B8%B1%E0%B8%92%E0%B8%99%E0%B8%B2%E0%B8%AF-14-%E0%B8%AA%E0%B8%A1%E0%B8%8A-F-1.pdf" target="_blank" rel="noopener noreferrer">ร่างกรอบแผนพัฒนาฯ ฉบับที่ 14</a> (สศช.)</li><li><a class="plan-link" href="https://www.facebook.com/100066199316208/posts/1451921007024529/?rdid=ZQBmaKrKJg1N8l7B#" target="_blank" rel="noopener noreferrer">ร่างแผนปฏิบัติการแห่งชาติ (National Action Plan: NAP) ของประเทศไทย (พ.ศ. 2570–2573)</a> ภายใต้ OGP (โครงการสระบุรีแซนด์บ็อกซ์ เมืองต้นแบบคาร์บอนต่ำ และโครงการปรับตัวต่อการเปลี่ยนแปลงสภาพภูมิอากาศและสร้างเมืองหยุ่นตัว) (สำนักงาน ก.พ.ร.)</li><li><a class="plan-link" href="https://unfccc.int/documents/663383" target="_blank" rel="noopener noreferrer">ยุทธศาสตร์ระยะยาวในการพัฒนาแบบปล่อยก๊าซเรือนกระจกต่ำ (ฉบับปรับปรุงครั้งที่ 2) และ NDC 3.0</a> (สส.)</li><li><a class="plan-link" href="https://datacenter.dcce.go.th/knowledge/cop21/" target="_blank" rel="noopener noreferrer">แผนแม่บทรองรับการเปลี่ยนแปลงสภาพภูมิอากาศ พ.ศ. 2558–2593</a> (สส.)</li><li><a class="plan-link" href="https://eqmplatform.onep.go.th/public-plan/detail/2068" target="_blank" rel="noopener noreferrer">แผนจัดการคุณภาพสิ่งแวดล้อม พ.ศ. 2571–2575</a> (อยู่ระหว่างจัดทำ ดู Roadmap) (สผ.)</li></ul></div>
+      </div>
+    </section>
+
+    <section class="slide-section" data-deck="screen" data-slide="5">
+      <div class="scr-head">
+        <span class="scr-kicker">5 • กลุ่มที่ 2: องค์ประกอบเชิงเนื้อหา</span>
+        <h2 class="scr-title"><span class="i-badge">2.3</span><span>การเข้าถึงน้ำสะอาดและการสุขาภิบาลที่ปลอดภัย</span></h2>
+      </div>
+      <div class="scr-grid">
+        <div class="scr-col">
+          <div class="scr-card gap"><h4>ช่องว่างและสถานการณ์</h4><p>แม้มี พ.ร.บ. ทรัพยากรน้ำ พ.ศ. 2561 และแผนแม่บทลุ่มน้ำครบ 22 ลุ่มน้ำ แต่กฎหมายยังไม่สามารถบังคับใช้เหนือกฎหมายอื่นได้จริง (ติดขัดกฎหมายป่าสงวน/ชลประทาน) งบประมาณด้านน้ำกว่า 70% เป็นงบคงค้างหรือผูกติดกรอบหน่วยงานเดิม คณะกรรมการลุ่มน้ำขาดอำนาจและงบอิสระ ขณะที่เกิดวิกฤตมลพิษโลหะหนักข้ามพรมแดน (แม่น้ำกก–สาย–รวก–โขง–สาละวิน) และความเหลื่อมล้ำคุณภาพน้ำประปาดื่มได้ในชนบทและกลุ่มชาติพันธุ์</p></div>
+          <div class="scr-card prop"><h4>ข้อเสนอเพื่อพิจารณา</h4><ol><li>ยกระดับคุณภาพน้ำประปา (กปน./กปภ. และประปาหมู่บ้าน) ให้ดื่มได้ทั่วถึงและเท่าเทียม</li><li>กระจายอำนาจ งบประมาณ และบุคลากรให้คณะกรรมการลุ่มน้ำและ อปท. พร้อมแก้ไขกฎหมายที่ขัดแย้งกับการฟื้นฟูต้นน้ำแบบอาศัยธรรมชาติเป็นฐาน (NbS)</li><li>จัดตั้งกลไกตรวจวัดและเจรจาแก้ไขมลพิษทางน้ำข้ามพรมแดน</li></ol></div>
+        </div>
+        <div class="scr-card plan"><h4>แผนระดับชาติเป้าหมายหลัก และหน่วยงานเจ้าภาพ</h4><ul><li><a class="plan-link" href="https://eqmplatform.onep.go.th/public-plan/detail/1039" target="_blank" rel="noopener noreferrer">แผนแม่บทการบริหารจัดการทรัพยากรน้ำ 20 ปี (ปรับปรุงช่วงที่ 1 พ.ศ. 2566–2580)</a> (ปรับปรุงระยะถัดไป) (สทนช.)</li><li>แผนยุทธศาสตร์การพัฒนาระบบส่งเสริมสุขภาพและอนามัยสิ่งแวดล้อม ระยะถัดไป (ต่อยอดจาก <a class="plan-link" href="https://hpc10.anamai.moph.go.th/web-upload/35x8afe28cf974b209f5c5e6934d8cbd61a/filecenter/DOH%20strategic%20plan%20Final%2066-70.pdf" target="_blank" rel="noopener noreferrer">ฉบับ พ.ศ. 2566–2570</a>) (กรมอนามัย)</li><li><a class="plan-link" href="https://www.nesdc.go.th/wp-content/uploads/2026/10/PPT-%E0%B8%A3%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B8%81%E0%B8%A3%E0%B8%AD%E0%B8%9A%E0%B9%81%E0%B8%9C%E0%B8%99%E0%B8%9E%E0%B8%B1%E0%B8%92%E0%B8%99%E0%B8%B2%E0%B8%AF-14-%E0%B8%AA%E0%B8%A1%E0%B8%8A-F-1.pdf" target="_blank" rel="noopener noreferrer">ร่างกรอบแผนพัฒนาฯ ฉบับที่ 14</a> (สศช.)</li></ul></div>
+      </div>
+    </section>
+
+    <section class="slide-section" data-deck="screen" data-slide="6">
+      <div class="scr-head">
+        <span class="scr-kicker">6 • กลุ่มที่ 2: องค์ประกอบเชิงเนื้อหา</span>
+        <h2 class="scr-title"><span class="i-badge">2.4</span><span>อาหารที่ดีต่อสุขภาพและผลิตอย่างยั่งยืน</span></h2>
+      </div>
+      <div class="scr-grid">
+        <div class="scr-col">
+          <div class="scr-card gap"><h4>ช่องว่างและสถานการณ์</h4><p>เกษตรกรรายย่อยเผชิญความเปราะบางเชิงโครงสร้าง (เช่น กว่าร้อยละ 60 ในพื้นที่ผลิตข้าวสำคัญอย่าง จ.พิจิตร เป็นชาวนาเช่า) เกิดการสูญเสียความหลากหลายทางพันธุกรรม (เช่น พันธุ์ข้าวพื้นบ้านในพิจิตรหายไปกว่า 100 สายพันธุ์) ระบบเกษตรพันธสัญญาไม่เป็นธรรม และข้อกฎหมายคุ้มครองพันธุ์พืชมีแนวโน้มเอื้อการผูกขาดเมล็ดพันธุ์ รวมถึงการใช้สารเคมีเกษตรอันตรายสูงและการสูญเสียอาหาร (Food Loss/Waste)</p></div>
+          <div class="scr-card prop"><h4>ข้อเสนอเพื่อพิจารณา</h4><ol><li>บัญญัติหลักการคุ้มครองสิทธิเกษตรกรและอธิปไตยทางเมล็ดพันธุ์พื้นบ้านตามปฏิญญา UNDROP ที่ไทยลงมติรับรอง</li><li>ยกเลิก/ควบคุมสารเคมีเกษตรอันตรายสูงตลอดห่วงโซ่อาหารและจัดระบบเยียวยา</li><li>สร้างความเป็นธรรมในเกษตรพันธสัญญา และเร่งผลักดันเป้าหมายลดขยะอาหารลงร้อยละ 50 ภายในปี 2573</li></ol></div>
+        </div>
+        <div class="scr-card plan"><h4>แผนระดับชาติเป้าหมายหลัก และหน่วยงานเจ้าภาพ</h4><ul><li>แผนปฏิบัติการด้านการจัดการด้านอาหารของประเทศไทย ระยะที่ 2 (ต่อยอดจาก <a class="plan-link" href="https://catalog.fda.moph.go.th/dataset/food-plan-phase1" target="_blank" rel="noopener noreferrer">ระยะที่ 1 พ.ศ. 2566–2570</a>) (สศก. / อย.)</li><li>กรอบยุทธศาสตร์การจัดการด้านอาหารของประเทศไทย ฉบับที่ 2 (พ.ศ. 2561–2580)</li></ul></div>
+      </div>
+    </section>
+
+    <section class="slide-section" data-deck="screen" data-slide="7">
+      <div class="scr-head">
+        <span class="scr-kicker">7 • กลุ่มที่ 2: องค์ประกอบเชิงเนื้อหา</span>
+        <h2 class="scr-title"><span class="i-badge">2.5</span><span>สิ่งแวดล้อมที่ปลอดจากสารพิษ</span></h2>
+      </div>
+      <div class="scr-grid">
+        <div class="scr-col">
+          <div class="scr-card gap"><h4>ช่องว่างและสถานการณ์</h4><p>เกิดวิกฤตลักลอบทิ้งกากอุตสาหกรรม โรงงานรีไซเคิลเถื่อน ขยะอิเล็กทรอนิกส์ (E-Waste) ข้ามแดน และสารพิษอุบัติใหม่ (PFAS) รวมถึงวิกฤตพลาสติกซึ่งกว่าร้อยละ 99 ผลิตจากเชื้อเพลิงฟอสซิลและปล่อยก๊าซเรือนกระจกร้อยละ 94 ในขั้นการผลิต ขณะที่มาตรฐานควบคุมมลพิษระหว่างกฎหมายโรงงานและสิ่งแวดล้อมยังไม่เท่าเทียมกัน บทลงโทษทางอาญาไม่ทันต่อความเสียหาย และขาดงบชดเชยเยียวยาทันท่วงที</p></div>
+          <div class="scr-card prop"><h4>ข้อเสนอเพื่อพิจารณา</h4><ol><li>ปฏิรูปกองทุนสิ่งแวดล้อมตามหลักผู้ก่อมลพิษเป็นผู้จ่าย (PPP) และบังคับวางหลักประกันทางการเงิน (Financial Assurance) จากผู้ประกอบการเสี่ยงสูง</li><li>บังคับใช้หลักการขยายความรับผิดชอบของผู้ผลิต (EPR) ควบคู่การลดการผลิตพลาสติกตั้งแต่ต้นทาง</li><li>บูรณาการมาตรฐานควบคุมสารพิษและเพิ่มโทษทางปกครองที่เฉียบขาด</li></ol></div>
+        </div>
+        <div class="scr-card plan"><h4>แผนระดับชาติเป้าหมายหลัก และหน่วยงานเจ้าภาพ</h4><ul><li>แผนปฏิบัติการด้านการจัดการขยะของประเทศ ฉบับใหม่ (ต่อยอดจาก <a class="plan-link" href="https://env.anamai.moph.go.th/th/waste-management-action-plan" target="_blank" rel="noopener noreferrer">ฉบับที่ 2 พ.ศ. 2565–2570</a>) และ <a class="plan-link" href="https://www.pcd.go.th/publication/28484/" target="_blank" rel="noopener noreferrer">แผนจัดการขยะพลาสติก ระยะที่ 2 (พ.ศ. 2566–2570)</a> (คพ.)</li><li>แผนจัดการคุณภาพสิ่งแวดล้อม (พ.ศ. 2571–2575) (ต่อยอดจาก <a class="plan-link" href="https://www.onep.go.th/book/environment-plan-2566-2570/" target="_blank" rel="noopener noreferrer">ฉบับ พ.ศ. 2566–2570</a>) (สผ.)</li><li><a class="plan-link" href="https://www.dmr.go.th/mineral_management/wp-content/uploads/2023/03/%E0%B9%81%E0%B8%9C%E0%B8%99%E0%B9%81%E0%B8%A1%E0%B9%88%E0%B8%9A%E0%B8%97%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%9A%E0%B8%A3%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3%E0%B8%88%E0%B8%B1%E0%B8%94%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%81%E0%B8%A3%E0%B9%88-%E0%B8%89%E0%B8%9A%E0%B8%B1%E0%B8%9A%E0%B8%97%E0%B8%B5%E0%B9%88-2-%E0%B8%89%E0%B8%9A%E0%B8%B1%E0%B8%9A%E0%B8%AA%E0%B8%A1%E0%B8%9A%E0%B8%B9%E0%B8%A3%E0%B8%93%E0%B9%8C.pdf" target="_blank" rel="noopener noreferrer">แผนแม่บทการบริหารจัดการแร่ ฉบับที่ 2 (พ.ศ. 2566–2570)</a> (กรมทรัพยากรธรณี) และแผนเฝ้าระวังโรคจากการประกอบอาชีพและโรคจากสิ่งแวดล้อมแห่งชาติ (กรมควบคุมโรค)</li><li><a class="plan-link" href="https://spd.onep.go.th/?cat=68" target="_blank" rel="noopener noreferrer">แผนขับเคลื่อนการผลิตและการบริโภคที่ยั่งยืน พ.ศ. 2567–2580</a> (สผ.)</li></ul></div>
+      </div>
+    </section>
+
+    <section class="slide-section" data-deck="screen" data-slide="8">
+      <div class="scr-head">
+        <span class="scr-kicker">8 • กลุ่มที่ 2: องค์ประกอบเชิงเนื้อหา</span>
+        <h2 class="scr-title"><span class="i-badge">2.6</span><span>ความหลากหลายทางชีวภาพและระบบนิเวศที่ดี</span></h2>
+      </div>
+      <div class="scr-grid">
+        <div class="scr-col">
+          <div class="scr-card gap"><h4>ช่องว่างและสถานการณ์</h4><p>นโยบายเพิ่มพื้นที่ป่า 40% และการอนุรักษ์แบบปลอดคน (Fortress Conservation) ก่อปัญหาเขตป่าอนุรักษ์ทับซ้อนที่ดินชุมชนและกลุ่มชาติพันธุ์ แม้มี พ.ร.บ. คุ้มครองและส่งเสริมวิถีชีวิตกลุ่มชาติพันธุ์ พ.ศ. 2568 (บังคับใช้ 19 ก.ย. 2568) แล้ว แต่กฎหมายป่าไม้/อุทยานยังไม่ถูกปรับแก้ให้สอดคล้องกัน รวมถึงปัญหาชนิดพันธุ์ต่างถิ่นรุกราน (เช่น ปลาหมอคางดำ) และข้อจำกัดของประมงพื้นบ้าน</p></div>
+          <div class="scr-card prop"><h4>ข้อเสนอเพื่อพิจารณา</h4><ol><li>เปลี่ยนผ่านสู่การอนุรักษ์ฐานสิทธิ (Rights-Based Conservation) โดยรับรองพื้นที่อนุรักษ์นอกเขตคุ้มครอง (OECMs) และสิทธิชุมชนบนหลัก FPIC</li><li>เร่งปรับปรุงแนวเขตที่ดินรัฐ (One Map) ออกกฎหมายลำดับรองตาม พ.ร.บ. ชาติพันธุ์ฯ พ.ศ. 2568 และ พ.ร.บ. แก้ไขเพิ่มเติม พ.ร.ก. การประมง พ.ศ. 2568 (บังคับใช้ 7 พ.ย. 2568)</li><li>ผลักดันร่าง พ.ร.บ. ความหลากหลายทางชีวภาพฯ เพื่อคุมชนิดพันธุ์ต่างถิ่นรุกรานและแบ่งปันผลประโยชน์อย่างเป็นธรรม</li></ol></div>
+        </div>
+        <div class="scr-card plan"><h4>แผนระดับชาติเป้าหมายหลัก และหน่วยงานเจ้าภาพ</h4><ul><li>แผนปฏิบัติการด้านความหลากหลายทางชีวภาพระดับชาติ (พ.ศ. 2571–2575) (ต่อยอดจาก <a class="plan-link" href="https://chm-thai.onep.go.th/?p=13739" target="_blank" rel="noopener noreferrer">ฉบับ พ.ศ. 2566–2570</a>) (สผ.)</li><li><a class="plan-link" href="https://www.forest.go.th/planning/%E0%B9%81%E0%B8%9C%E0%B8%99%E0%B9%81%E0%B8%A1%E0%B9%88%E0%B8%9A%E0%B8%97%E0%B8%9E%E0%B8%B1%E0%B8%92%E0%B8%99%E0%B8%B2%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%9B%E0%B9%88%E0%B8%B2%E0%B9%84%E0%B8%A1%E0%B9%89/" target="_blank" rel="noopener noreferrer">แผนแม่บทพัฒนาการป่าไม้แห่งชาติ</a> (กรมป่าไม้) และ<a class="plan-link" href="https://catalog.dnp.go.th/dataset/69_dnp09_11_01/resource/214f3342-daa3-4411-b60f-b4a4b53ac3c3" target="_blank" rel="noopener noreferrer">แผนแม่บทการบริหารจัดการการอนุรักษ์สัตว์ป่า</a> (กรมอุทยานฯ)</li><li><a class="plan-link" href="https://www.onlb.go.th/about/onlb-info/plans/p-1" target="_blank" rel="noopener noreferrer">นโยบายและแผนการบริหารจัดการที่ดินและทรัพยากรดินของประเทศ (พ.ศ. 2566–2580)</a> (สคทช. — One Map/คทช.)</li><li><a class="plan-link" href="https://phraibueng.go.th/public/list_upload/backend/list_4446/files_10843_1.pdf" target="_blank" rel="noopener noreferrer">นโยบายและแผนบริหารจัดการการประมง พ.ศ. 2566–2570</a> (กรมประมง) และ<a class="plan-link" href="https://dmcrth.dmcr.go.th/attachment/dw/download.php?WP=nKq4MUN2oGI3G0lDooya4UEenFM4AaNjoGW3ZHjkoH9axUF5nrO4MNo7o3Qo7o3Q" target="_blank" rel="noopener noreferrer">(ร่าง) นโยบายและแผนการบริหารจัดการทรัพยากรทางทะเลและชายฝั่งแห่งชาติ พ.ศ. 2566–2570</a> (ทช.)</li><li><a class="plan-link" href="https://www.facebook.com/100066199316208/posts/1451921007024529/?rdid=ZQBmaKrKJg1N8l7B#" target="_blank" rel="noopener noreferrer">ร่างแผนปฏิบัติการแห่งชาติ (National Action Plan: NAP) ของประเทศไทย (พ.ศ. 2570–2573)</a> ภายใต้ OGP (โครงการป่าน่าน โครงการอ่าวพังงา และโครงการคุ้งบางกะเจ้า) (สำนักงาน ก.พ.ร.)</li><li><a class="plan-link" href="https://eqmplatform.onep.go.th/public-plan/detail/2068" target="_blank" rel="noopener noreferrer">แผนจัดการคุณภาพสิ่งแวดล้อม พ.ศ. 2571–2575</a> (อยู่ระหว่างจัดทำ ดู Roadmap) (สผ.)</li></ul></div>
+      </div>
+    </section>
+
+    <section class="slide-section" data-deck="screen" data-slide="9">
+      <div class="scr-head">
+        <span class="scr-kicker">9 • กลุ่มที่ 3: องค์ประกอบเชิงกระบวนการ</span>
+        <h2 class="scr-title"><span class="i-badge">3.1</span><span>การเข้าถึงข้อมูลข่าวสาร</span></h2>
+      </div>
+      <div class="scr-grid">
+        <div class="scr-col">
+          <div class="scr-card gap"><h4>ช่องว่างและสถานการณ์</h4><p>ข้อมูลมลพิษและสิ่งแวดล้อมยังแยกส่วนและเผยแพร่ในรูปแบบไฟล์ PDF ที่ประมวลผลต่อได้ยาก ภาครัฐมักอ้างกฎหมายคุ้มครองข้อมูลส่วนบุคคล (PDPA) ปฏิเสธการเปิดเผยข้อมูลโรงงาน/สารพิษ ขาดฐานข้อมูลพื้นฐาน (Baseline Data) ด้านสุขภาพและนิเวศก่อนเริ่มโครงการใหญ่ และมีแอปพลิเคชันเตือนภัยซ้ำซ้อนไม่เชื่อมโยงกัน</p></div>
+          <div class="scr-card prop"><h4>ข้อเสนอเพื่อพิจารณา</h4><ol><li>ผลักดันกฎหมายและระบบรายงานการปล่อยและเคลื่อนย้ายสารมลพิษ (PRTR) แบบ Machine-Readable</li><li>กำหนดเป็นเงื่อนไขบังคับให้จัดเก็บ Baseline Data ก่อนอนุมัติโครงการพัฒนาขนาดใหญ่</li><li>ปฏิรูปการเปิดเผยข้อมูลตาม พ.ร.ฎ. การเปิดเผยข้อมูลข่าวสารส่วนบุคคลฯ พ.ศ. 2569 และบูรณาการระบบเตือนภัยจุดเดียวผ่าน Cell Broadcast ที่เข้าถึงผู้ไม่มีสมาร์ทโฟน</li></ol></div>
+        </div>
+        <div class="scr-card plan"><h4>แผนระดับชาติเป้าหมายหลัก และหน่วยงานเจ้าภาพ</h4><ul><li>แผนพัฒนารัฐบาลดิจิทัล ระยะถัดไป (ต่อยอดจาก <a class="plan-link" href="https://www.dga.or.th/wp-content/uploads/2023/05/%E0%B9%81%E0%B8%9C%E0%B8%99%E0%B8%9E%E0%B8%B1%E0%B8%92%E0%B8%99%E0%B8%B2%E0%B8%A3%E0%B8%B1%E0%B8%90%E0%B8%9A%E0%B8%B2%E0%B8%A5%E0%B8%94%E0%B8%B4%E0%B8%88%E0%B8%B4%E0%B8%97%E0%B8%B1%E0%B8%A5%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B9%80%E0%B8%97%E0%B8%A8%E0%B9%84%E0%B8%97%E0%B8%A2-%E0%B8%9B%E0%B8%B5-%E0%B8%9E.%E0%B8%A8.2566-2570.pdf" target="_blank" rel="noopener noreferrer">ฉบับ พ.ศ. 2566–2570</a>) (DGA / ก.พ.ร.)</li><li>แผนจัดการคุณภาพสิ่งแวดล้อม (ต่อยอดจาก <a class="plan-link" href="https://www.onep.go.th/book/environment-plan-2566-2570/" target="_blank" rel="noopener noreferrer">ฉบับ พ.ศ. 2566–2570</a>) (สผ. / คพ.)</li><li>แผนการป้องกันและบรรเทาสาธารณภัยแห่งชาติ ฉบับใหม่ (ต่อยอดจาก <a class="plan-link" href="https://www.disaster.go.th/upload/download/file_attach/3753867497001f8e1303362092706df1.pdf" target="_blank" rel="noopener noreferrer">ฉบับ พ.ศ. 2564–2570</a>) (ปภ.)</li><li><a class="plan-link" href="https://www.facebook.com/100066199316208/posts/1451921007024529/?rdid=ZQBmaKrKJg1N8l7B#" target="_blank" rel="noopener noreferrer">ร่างแผนปฏิบัติการแห่งชาติ (National Action Plan: NAP) ของประเทศไทย (พ.ศ. 2570–2573)</a> ภายใต้ OGP (โครงการเปิดเผยชุดข้อมูล 31 ชุด และโครงการศูนย์กลางข้อมูลเปิดภาครัฐ) (สำนักงาน ก.พ.ร.)</li></ul></div>
+      </div>
+    </section>
+
+    <section class="slide-section" data-deck="screen" data-slide="10">
+      <div class="scr-head">
+        <span class="scr-kicker">10 • กลุ่มที่ 3: องค์ประกอบเชิงกระบวนการ</span>
+        <h2 class="scr-title"><span class="i-badge">3.2</span><span>การมีส่วนร่วมในกระบวนการตัดสินใจ</span></h2>
+      </div>
+      <div class="scr-grid">
+        <div class="scr-col">
+          <div class="scr-card gap"><h4>ช่องว่างและสถานการณ์</h4><p>การรับฟังความคิดเห็นและ EIA/EHIA มักเป็นเพียงพิธีกรรมหลังตัดสินใจโครงการแล้ว การประเมินสิ่งแวดล้อมระดับยุทธศาสตร์ (SEA) แม้จัดทำแล้วแต่มัก "นิ่งอยู่กับที่" ไม่ถูกนำไปใช้กำหนดนโยบายจริง การประเมินผลกระทบยังจำกัดรัศมีเพียง 10 กิโลเมตรซึ่งไม่ครอบคลุมผลกระทบข้ามพรมแดน ขาดการรับรองรายงานการประเมินผลกระทบโดยชุมชน (CHIA) และยังไม่มีการบังคับใช้ HRIA และหลัก FPIC ในกฎหมาย</p></div>
+          <div class="scr-card prop"><h4>ข้อเสนอเพื่อพิจารณา</h4><ol><li>บังคับใช้ SEA ตั้งแต่ระยะกำหนดนโยบายและแผนพัฒนาจังหวัด/ลุ่มน้ำ</li><li>บูรณาการ HRIA และการประเมินผลกระทบข้ามพรมแดน (Transboundary EIA/HIA/HRIA) โดยขยายขอบเขตตามหลักนิเวศวิทยาแทนรัศมี 10 กิโลเมตร</li><li>รับรองสถานะทางกฎหมายของ CHIA บังคับใช้หลัก FPIC และกำหนดให้รัฐชี้แจงผลการนำความเห็นประชาชนไปใช้</li></ol></div>
+        </div>
+        <div class="scr-card plan"><h4>แผนระดับชาติเป้าหมายหลัก และหน่วยงานเจ้าภาพ</h4><ul><li><a class="plan-link" href="https://www.nesdc.go.th/wp-content/uploads/2026/10/PPT-%E0%B8%A3%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B8%81%E0%B8%A3%E0%B8%AD%E0%B8%9A%E0%B9%81%E0%B8%9C%E0%B8%99%E0%B8%9E%E0%B8%B1%E0%B8%92%E0%B8%99%E0%B8%B2%E0%B8%AF-14-%E0%B8%AA%E0%B8%A1%E0%B8%8A-F-1.pdf" target="_blank" rel="noopener noreferrer">ร่างกรอบแผนพัฒนาฯ ฉบับที่ 14</a> (สศช.) และแผนพัฒนาจังหวัด 5 ปี (มท.)</li><li>แผนจัดการคุณภาพสิ่งแวดล้อม (พ.ศ. 2571–2575) (ต่อยอดจาก <a class="plan-link" href="https://www.onep.go.th/book/environment-plan-2566-2570/" target="_blank" rel="noopener noreferrer">ฉบับ พ.ศ. 2566–2570</a>) (สผ.)</li><li>ร่างแผนปฏิบัติการระดับชาติว่าด้วยธุรกิจกับสิทธิมนุษยชน (NAP-BHR) ระยะที่ 3 (ต่อยอดจาก <a class="plan-link" href="https://globalnaps.org/wp-content/uploads/2024/01/NAP-Thailand-2023-2027-Thai.pdf" target="_blank" rel="noopener noreferrer">ระยะที่ 2 พ.ศ. 2566–2570</a>) (กรมคุ้มครองสิทธิและเสรีภาพ)</li><li><a class="plan-link" href="https://www.facebook.com/100066199316208/posts/1451921007024529/?rdid=ZQBmaKrKJg1N8l7B#" target="_blank" rel="noopener noreferrer">ร่างแผนปฏิบัติการแห่งชาติ (National Action Plan: NAP) ของประเทศไทย (พ.ศ. 2570–2573)</a> ภายใต้ OGP (โครงการปรับปรุงระเบียบการรับฟังความคิดเห็น โครงการ e-Participation และ e-Complaint) (สำนักงาน ก.พ.ร.)</li></ul></div>
+      </div>
+    </section>
+
+    <section class="slide-section" data-deck="screen" data-slide="11">
+      <div class="scr-head">
+        <span class="scr-kicker">11 • กลุ่มที่ 3: องค์ประกอบเชิงกระบวนการ</span>
+        <h2 class="scr-title"><span class="i-badge">3.3</span><span>การเข้าถึงความยุติธรรมและการเยียวยา</span></h2>
+      </div>
+      <div class="scr-grid">
+        <div class="scr-col">
+          <div class="scr-card gap"><h4>ช่องว่างและสถานการณ์</h4><p>ประชาชนผู้เสียหายแบกรับภาระการพิสูจน์พยานหลักฐานทางวิทยาศาสตร์ที่มีค่าใช้จ่ายสูง (แม้ พ.ร.บ. ส่งเสริมและรักษาคุณภาพสิ่งแวดล้อมฯ พ.ศ. 2535 มาตรา 96–97 จะวางหลักความรับผิดเด็ดขาดไว้บางส่วน แต่การฟ้องคดียังล่าช้า) ขาดมาตรฐานกลางประเมินมูลค่าความเสียหายต่อระบบนิเวศ ขาดกลไกเยียวยาผู้เสียหายข้ามพรมแดนในอาเซียน และช่องทางร้องเรียนยังไม่เอื้อต่อเด็ก ผู้สูงอายุ และผู้บริโภค</p></div>
+          <div class="scr-card prop"><h4>ข้อเสนอเพื่อพิจารณา</h4><ol><li>ลดหรือกลับภาระการพิสูจน์ของประชาชนผู้เสียหาย และส่งเสริมการฟ้องคดีแบบกลุ่ม (Class Action)</li><li>กำหนดมาตรฐานกลางประเมินมูลค่าความเสียหายทางนิเวศวิทยาและจัดตั้งกองทุนเยียวยาเร่งด่วน</li><li>พัฒนากลไกความร่วมมือทางกฎหมายระดับอาเซียนเพื่อเยียวยาผู้เสียหายข้ามพรมแดนอย่างมีกรอบเวลาชัดเจน</li></ol></div>
+        </div>
+        <div class="scr-card plan"><h4>แผนระดับชาติเป้าหมายหลัก และหน่วยงานเจ้าภาพ</h4><ul><li>ร่างแผนสิทธิมนุษยชนแห่งชาติ ฉบับที่ 6 (ต่อยอดจาก <a class="plan-link" href="https://www.dop.go.th/download/laws/th1735029965-862_0.pdf?v=2" target="_blank" rel="noopener noreferrer">ฉบับที่ 5 พ.ศ. 2566–2570</a>) (กรมคุ้มครองสิทธิและเสรีภาพ)</li><li>ร่างแผนปฏิบัติการระดับชาติว่าด้วยธุรกิจกับสิทธิมนุษยชน (NAP-BHR) ระยะที่ 3 (ต่อยอดจาก <a class="plan-link" href="https://globalnaps.org/wp-content/uploads/2024/01/NAP-Thailand-2023-2027-Thai.pdf" target="_blank" rel="noopener noreferrer">ระยะที่ 2 พ.ศ. 2566–2570</a>) (กรมคุ้มครองสิทธิและเสรีภาพ)</li><li><a class="plan-link" href="https://www.facebook.com/100066199316208/posts/1451921007024529/?rdid=ZQBmaKrKJg1N8l7B#" target="_blank" rel="noopener noreferrer">ร่างแผนปฏิบัติการแห่งชาติ (National Action Plan: NAP) ของประเทศไทย (พ.ศ. 2570–2573)</a> ภายใต้ OGP (โครงการยกระดับกระบวนการยุติธรรมแบบมีส่วนร่วม (PBJ)) (สำนักงาน ก.พ.ร.)</li></ul></div>
+      </div>
+    </section>
+
+    <section class="slide-section" data-deck="screen" data-slide="12">
+      <div class="scr-head">
+        <span class="scr-kicker">12 • กลุ่มที่ 3: องค์ประกอบเชิงกระบวนการ</span>
+        <h2 class="scr-title"><span class="i-badge">3.4</span><span>การคุ้มครองนักปกป้องสิทธิมนุษยชนด้านสิ่งแวดล้อม (EHRDs)</span></h2>
+      </div>
+      <div class="scr-grid">
+        <div class="scr-col">
+          <div class="scr-card gap"><h4>ช่องว่างและสถานการณ์</h4><p>EHRDs อาสาสมัครสิ่งแวดล้อม และเจ้าหน้าที่พิทักษ์ทรัพยากรยังเผชิญการฟ้องคดีปิดปาก (SLAPP) และการคุกคามทางกายภาพ/ดิจิทัล แม้ประธานศาลฎีกาได้ออกคำแนะนำเกี่ยวกับการดำเนินคดีโดยไม่สุจริตในคดีอาญา พ.ศ. 2569 (เผยแพร่ในราชกิจจานุเบกษา 29 พ.ค. 2569) และมี ป.วิ.อ. มาตรา 161/1–161/2 แต่ยังไม่ครอบคลุมคดีแพ่ง ชั้นสอบสวน และชั้นอัยการ ทั้งยังขาดกองทุนช่วยเหลือฉุกเฉินและระบบตอบสนองเหตุคุกคามเร่งด่วน (เช่น ภายใน 72 ชั่วโมง)</p></div>
+          <div class="scr-card prop"><h4>ข้อเสนอเพื่อพิจารณา</h4><ol><li>ต่อยอดคำแนะนำประธานศาลฎีกา พ.ศ. 2569 สู่การตรา พ.ร.บ. ป้องกันการฟ้องคดีปิดปาก (Anti-SLAPP) ที่ครอบคลุมคดีแพ่ง อาญา ชั้นสอบสวน และชั้นอัยการ</li><li>จัดตั้งกองทุนช่วยเหลือฉุกเฉินและทนายความสำหรับ EHRDs</li><li>กำหนดมาตรการคุ้มครองอาสาสมัครและรับรองสิทธิกลุ่มชุมชนท้องถิ่นที่ไม่ใช่นิติบุคคลในการปกป้องทรัพยากร</li></ol></div>
+        </div>
+        <div class="scr-card plan"><h4>แผนระดับชาติเป้าหมายหลัก และหน่วยงานเจ้าภาพ</h4><ul><li>ร่างแผนสิทธิมนุษยชนแห่งชาติ ฉบับที่ 6 (ต่อยอดจาก <a class="plan-link" href="https://www.dop.go.th/download/laws/th1735029965-862_0.pdf?v=2" target="_blank" rel="noopener noreferrer">ฉบับที่ 5 พ.ศ. 2566–2570</a>) (กรมคุ้มครองสิทธิและเสรีภาพ)</li><li>ร่างแผนปฏิบัติการระดับชาติว่าด้วยธุรกิจกับสิทธิมนุษยชน (NAP-BHR) ระยะที่ 3 (ต่อยอดจาก <a class="plan-link" href="https://globalnaps.org/wp-content/uploads/2024/01/NAP-Thailand-2023-2027-Thai.pdf" target="_blank" rel="noopener noreferrer">ระยะที่ 2 พ.ศ. 2566–2570</a>) (กรมคุ้มครองสิทธิและเสรีภาพ)</li></ul></div>
+      </div>
+    </section>
+
+    <section class="slide-section" data-deck="screen" data-slide="13">
+      <div class="scr-head">
+        <span class="scr-kicker">13 • กลุ่มที่ 3: องค์ประกอบเชิงกระบวนการ</span>
+        <h2 class="scr-title"><span class="i-badge">3.5</span><span>การให้ความรู้และความตระหนักรู้</span></h2>
+      </div>
+      <div class="scr-grid">
+        <div class="scr-col">
+          <div class="scr-card gap"><h4>ช่องว่างและสถานการณ์</h4><p>ความตระหนักรู้ของประชาชนต่อวิกฤตภูมิอากาศและสิทธิสิ่งแวดล้อมยังอยู่ในระดับต่ำ (ผลสำรวจพบความตระหนักรู้เพียงร้อยละ 26) หลักสูตรการศึกษายังเน้นวิทยาศาสตร์แยกส่วน ขาดมิติสิทธิและหน้าที่กับความรอบรู้ด้านน้ำ (Water Literacy) ขณะที่เจ้าหน้าที่รัฐและบุคลากรกระบวนการยุติธรรมยังขาดความเข้าใจในแนวคิดฐานสิทธิ (RBA) และไม่รับรองภูมิปัญญาท้องถิ่นกับวิทยาศาสตร์ภาคพลเมือง (Citizen Science)</p></div>
+          <div class="scr-card prop"><h4>ข้อเสนอเพื่อพิจารณา</h4><ol><li>บรรจุสิทธิในสิ่งแวดล้อม (AERD), การบริโภคที่ยั่งยืน และ Water Literacy ในหลักสูตรการศึกษาขั้นพื้นฐานและอุดมศึกษา</li><li>อบรมแนวคิดฐานสิทธิแก่เจ้าหน้าที่รัฐ อปท. และบุคลากรในกระบวนการยุติธรรม</li><li>สนับสนุน Citizen Science และรับรองภูมิปัญญาท้องถิ่นโดยชุมชนเป็นเจ้าของข้อมูล</li></ol></div>
+        </div>
+        <div class="scr-card plan"><h4>แผนระดับชาติเป้าหมายหลัก และหน่วยงานเจ้าภาพ</h4><ul><li><a class="plan-link" href="https://backoffice.onec.go.th/uploaded/Outstand/2017-EdPlan60-79.pdf" target="_blank" rel="noopener noreferrer">แผนการศึกษาแห่งชาติ พ.ศ. 2560–2579</a> (สกศ. / ศธ. / อว.)</li><li>ร่างแผนสิทธิมนุษยชนแห่งชาติ ฉบับที่ 6 (ต่อยอดจาก <a class="plan-link" href="https://www.dop.go.th/download/laws/th1735029965-862_0.pdf?v=2" target="_blank" rel="noopener noreferrer">ฉบับที่ 5 พ.ศ. 2566–2570</a>) (กรมคุ้มครองสิทธิและเสรีภาพ)</li><li><a class="plan-link" href="https://www.dcce.go.th/32238/" target="_blank" rel="noopener noreferrer">แผนปฏิบัติการเสริมพลังความร่วมมือด้านการเปลี่ยนแปลงสภาพภูมิอากาศ (พ.ศ. 2569–2573)</a> (สส.)</li></ul></div>
+      </div>
+    </section>
+
+    <section class="slide-section" data-deck="screen" data-slide="14">
+      <div class="scr-head">
+        <span class="scr-kicker">14 • กลุ่มที่ 4: การคุ้มครองกลุ่มที่อยู่ในสถานการณ์เปราะบาง</span>
+        <h2 class="scr-title"><span class="i-badge">4.1</span><span>คุ้มครองกลุ่มที่อยู่ในสถานการณ์เปราะบาง</span></h2>
+      </div>
+      <div class="scr-grid">
+        <div class="scr-col">
+          <div class="scr-card gap"><h4>ช่องว่างและสถานการณ์</h4><p>กลุ่มเปราะบางดั้งเดิม (เด็ก ผู้สูงอายุ คนพิการ สตรี แรงงานนอกระบบ กลุ่มชาติพันธุ์ ผู้ยากไร้ และผู้บริโภครายได้น้อย) ได้รับผลกระทบสิ่งแวดล้อมรุนแรงกว่าและเข้าไม่ถึงระบบเตือนภัยที่พึ่งสมาร์ทโฟน นอกจากนี้ วิกฤตภูมิอากาศได้ก่อให้เกิด "กลุ่มเปราะบางใหม่" (New Vulnerable Groups) เช่น ผู้ประสบภัยดินถล่มฉับพลัน (อาทิ กรณี อ.ปัว จ.น่าน) ผู้สูญเสียที่ทำกินจากภัยพิบัติ/โครงการคาร์บอนเครดิต และแรงงานกลางแจ้งที่เสี่ยงฮีทสโตรก ซึ่งยังขาดนิยามรองรับในแผนระดับชาติและขาดข้อมูลจำแนกตามกลุ่มประชากร (Disaggregated Data)</p></div>
+          <div class="scr-card prop"><h4>ข้อเสนอเพื่อพิจารณา</h4><ol><li>บรรจุนิยาม "กลุ่มเปราะบางใหม่" ในแผนสิทธิมนุษยชนแห่งชาติ ฉบับที่ 6 และแผน ปภ. ฉบับใหม่</li><li>กำหนดมาตรการป้องกันฮีทสโตรก ศูนย์หลบร้อน (Cooling Centers) และระบบเตือนภัยที่ไม่พึ่งสมาร์ทโฟน</li><li>บังคับจัดทำข้อมูลจำแนกตามเพศ อายุ ชาติพันธุ์ และสถานะความเปราะบาง (Disaggregated Data) เพื่อออกแบบการเยียวยาอย่างตรงจุด</li></ol></div>
+        </div>
+        <div class="scr-card plan"><h4>แผนระดับชาติเป้าหมายหลัก และหน่วยงานเจ้าภาพ</h4><ul><li>ร่างแผนสิทธิมนุษยชนแห่งชาติ ฉบับที่ 6 (ต่อยอดจาก <a class="plan-link" href="https://www.dop.go.th/download/laws/th1735029965-862_0.pdf?v=2" target="_blank" rel="noopener noreferrer">ฉบับที่ 5 พ.ศ. 2566–2570</a>) (กรมคุ้มครองสิทธิและเสรีภาพ)</li><li>แผนการป้องกันและบรรเทาสาธารณภัยแห่งชาติ ฉบับใหม่ (ต่อยอดจาก <a class="plan-link" href="https://www.disaster.go.th/upload/download/file_attach/3753867497001f8e1303362092706df1.pdf" target="_blank" rel="noopener noreferrer">ฉบับ พ.ศ. 2564–2570</a>) (ปภ.)</li><li>แผนระดับชาติในการคุ้มครองกลุ่มเปราะบางต่าง ๆ อาทิ ผู้สูงอายุ เด็กและเยาวชน คนพิการ กลุ่มชาติพันธุ์</li><li>ร่างแผนปฏิบัติการระดับชาติว่าด้วยธุรกิจกับสิทธิมนุษยชน (NAP-BHR) ระยะที่ 3 (ต่อยอดจาก <a class="plan-link" href="https://globalnaps.org/wp-content/uploads/2024/01/NAP-Thailand-2023-2027-Thai.pdf" target="_blank" rel="noopener noreferrer">ระยะที่ 2 พ.ศ. 2566–2570</a>) (กรมคุ้มครองสิทธิและเสรีภาพ)</li><li><a class="plan-link" href="https://www.dcce.go.th/datacenter/6585/" target="_blank" rel="noopener noreferrer">แผนการปรับตัวต่อการเปลี่ยนแปลงสภาพภูมิอากาศแห่งชาติ (NAP)</a> (สส.)</li><li><a class="plan-link" href="https://www.nesdc.go.th/wp-content/uploads/2026/10/PPT-%E0%B8%A3%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B8%81%E0%B8%A3%E0%B8%AD%E0%B8%9A%E0%B9%81%E0%B8%9C%E0%B8%99%E0%B8%9E%E0%B8%B1%E0%B8%92%E0%B8%99%E0%B8%B2%E0%B8%AF-14-%E0%B8%AA%E0%B8%A1%E0%B8%8A-F-1.pdf" target="_blank" rel="noopener noreferrer">ร่างกรอบแผนพัฒนาฯ ฉบับที่ 14</a> (สศช.)</li></ul></div>
+      </div>
+    </section>
+
+    <section class="slide-section" data-deck="screen" data-slide="15">
+      <div class="scr-head">
+        <span class="scr-kicker">15 • กลุ่มที่ 5: ความรับผิดชอบของภาคธุรกิจ</span>
+        <h2 class="scr-title"><span class="i-badge">5.1</span><span>ยกระดับความรับผิดชอบภาคธุรกิจและสถาบันการเงิน</span></h2>
+      </div>
+      <div class="scr-grid">
+        <div class="scr-col">
+          <div class="scr-card gap"><h4>ช่องว่างและสถานการณ์</h4><p>แผน NAP-BHR ระยะที่ 1–2 เป็นมาตรการสมัครใจ ทำให้มีเฉพาะธุรกิจรายใหญ่ที่ให้ความร่วมมือ ขณะที่ SMEs ซึ่งเป็นสัดส่วนใหญ่ของประเทศยังไม่ปรับตัวเนื่องจากขาดต้นทุนและเครื่องมือสนับสนุน ทั้งยังขาดกลไกกำกับสถาบันการเงินในการปล่อยสินเชื่อและการลงทุนข้ามพรมแดน รวมถึงอุตสาหกรรมใหม่ (เช่น ดาต้าเซ็นเตอร์ที่ใช้ทรัพยากรน้ำและพลังงานสูง) และความเสี่ยงการฟอกเขียว (Greenwashing) ทั้งนี้ ไทยอยู่ระหว่างการผลักดันร่าง พ.ร.บ. ส่งเสริมการดำเนินธุรกิจอย่างมีความรับผิดชอบฯ (HREDD — 5 หมวด 41 มาตรา โทษปรับทางปกครองสูงสุดไม่เกิน 5 ล้านบาท) และเตรียมความพร้อมเข้าเป็นสมาชิก OECD</p></div>
+          <div class="scr-card prop"><h4>ข้อเสนอเพื่อพิจารณา</h4><ol><li>เปลี่ยนผ่านจากความสมัครใจสู่มาตรการบังคับทางกฎหมาย (Mandatory HREDD) ในแผน NAP-BHR ระยะที่ 3 และสนับสนุนร่าง พ.ร.บ. HREDD</li><li>กำกับภาคการเงินด้วย HRIA, Responsible Banking และเกณฑ์ Thailand Taxonomy เพื่อสกัดการฟอกเขียวและกำหนดเงื่อนไขการลงทุนข้ามพรมแดน</li><li>จัดทำชุดเครื่องมือ มาตรการจูงใจทางภาษี และสินเชื่อสีเขียวเพื่อให้ SMEs ปรับตัวได้จริง</li></ol></div>
+        </div>
+        <div class="scr-card plan"><h4>แผนระดับชาติเป้าหมายหลัก และหน่วยงานเจ้าภาพ</h4><ul><li>ร่างแผน NAP-BHR ระยะที่ 3 (ต่อยอดจาก <a class="plan-link" href="https://globalnaps.org/wp-content/uploads/2024/01/NAP-Thailand-2023-2027-Thai.pdf" target="_blank" rel="noopener noreferrer">ระยะที่ 2 พ.ศ. 2566–2570</a>) (กรมคุ้มครองสิทธิและเสรีภาพ)</li><li><a class="plan-link" href="https://www.nesdc.go.th/wp-content/uploads/2026/10/PPT-%E0%B8%A3%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B8%81%E0%B8%A3%E0%B8%AD%E0%B8%9A%E0%B9%81%E0%B8%9C%E0%B8%99%E0%B8%9E%E0%B8%B1%E0%B8%92%E0%B8%99%E0%B8%B2%E0%B8%AF-14-%E0%B8%AA%E0%B8%A1%E0%B8%8A-F-1.pdf" target="_blank" rel="noopener noreferrer">ร่างกรอบแผนพัฒนาฯ ฉบับที่ 14</a> (เสาหลักเศรษฐกิจ การลงทุน และ SMEs) (สศช. / สสว.)</li><li><a class="plan-link" href="https://www.bot.or.th/th/news-and-media/news/news-20220823.html" target="_blank" rel="noopener noreferrer">ทิศทางการพัฒนาสู่ความยั่งยืนด้านสิ่งแวดล้อมภายใต้ภูมิทัศน์ใหม่ภาคการเงินไทย</a> (ธปท.)</li></ul></div>
       </div>
     </section>
 
@@ -2253,6 +2535,23 @@
         { num: 11, title: "6.1 & 6.2 ข้อเสนอพิจารณาจัดทำแผนระดับชาติ (เนื้อหา & กระบวนการ)", tag: "แผนชาติ 1/2", note: "รวบรวมข้อเสนอด้านสิทธิเชิงเนื้อหา 6 ด้าน และกระบวนการ 4 ด้าน เพื่อนำไปพิจารณาปรับใช้ในแผนระดับชาติโดยกำหนดเจ้าภาพและอำนาจหน้าที่ในประเทศ" },
         { num: 12, title: "6.3 แนวทางขับเคลื่อนแผนระดับชาติ: 3 ช่องทาง & 5 กลไกหลัก", tag: "หารือแนวทาง", note: "ชวนที่ประชุมหารือวันที่ 17 ธ.ค. 2569 ใน 3 ช่องทางผนวกแผนระดับชาติ และ 5 ประเด็นขับเคลื่อนจากส่วน 6.3 (กลไก เครื่องมือ ตัวชี้วัด รอบรายงาน และงบประมาณ)" }
       ],
+      screen: [
+        { num: 1, title: "หน้าปก: สรุปประเด็นเสนอที่ควรบรรจุในแผนระดับชาติ (ฝ่ายเลขาเสนอ)", tag: "ภาพรวม", note: "ภาพรวม 5 กลุ่ม 14 ประเด็น คลิกชื่อประเด็นเพื่อข้ามไปยังสไลด์นั้น" },
+        { num: 2, title: "กลุ่มที่ 1 • 1.1 บรรจุแนวคิดฐานสิทธิ (Rights-Based Approach) และรับรองสิทธิในสิ่งแวดล้อมที่ดี", tag: "ประเด็น 1.1", note: "ประเด็น บรรจุแนวคิดฐานสิทธิ (Rights-Based Approach) และรับรองสิทธิในสิ่งแวดล้อมที่ดี (กลุ่มที่ 1: โครงสร้างและการรับรองภาพรวม) พร้อมช่องว่าง ข้อเสนอ และแผนระดับชาติ/หน่วยงานเจ้าภาพ"},
+        { num: 3, title: "กลุ่มที่ 2 • 2.1 อากาศสะอาด", tag: "ประเด็น 2.1", note: "ประเด็น อากาศสะอาด (กลุ่มที่ 2: องค์ประกอบเชิงเนื้อหา) พร้อมช่องว่าง ข้อเสนอ และแผนระดับชาติ/หน่วยงานเจ้าภาพ"},
+        { num: 4, title: "กลุ่มที่ 2 • 2.2 สภาพภูมิอากาศที่ปลอดภัย", tag: "ประเด็น 2.2", note: "ประเด็น สภาพภูมิอากาศที่ปลอดภัย (กลุ่มที่ 2: องค์ประกอบเชิงเนื้อหา) พร้อมช่องว่าง ข้อเสนอ และแผนระดับชาติ/หน่วยงานเจ้าภาพ"},
+        { num: 5, title: "กลุ่มที่ 2 • 2.3 การเข้าถึงน้ำสะอาดและการสุขาภิบาลที่ปลอดภัย", tag: "ประเด็น 2.3", note: "ประเด็น การเข้าถึงน้ำสะอาดและการสุขาภิบาลที่ปลอดภัย (กลุ่มที่ 2: องค์ประกอบเชิงเนื้อหา) พร้อมช่องว่าง ข้อเสนอ และแผนระดับชาติ/หน่วยงานเจ้าภาพ"},
+        { num: 6, title: "กลุ่มที่ 2 • 2.4 อาหารที่ดีต่อสุขภาพและผลิตอย่างยั่งยืน", tag: "ประเด็น 2.4", note: "ประเด็น อาหารที่ดีต่อสุขภาพและผลิตอย่างยั่งยืน (กลุ่มที่ 2: องค์ประกอบเชิงเนื้อหา) พร้อมช่องว่าง ข้อเสนอ และแผนระดับชาติ/หน่วยงานเจ้าภาพ"},
+        { num: 7, title: "กลุ่มที่ 2 • 2.5 สิ่งแวดล้อมที่ปลอดจากสารพิษ", tag: "ประเด็น 2.5", note: "ประเด็น สิ่งแวดล้อมที่ปลอดจากสารพิษ (กลุ่มที่ 2: องค์ประกอบเชิงเนื้อหา) พร้อมช่องว่าง ข้อเสนอ และแผนระดับชาติ/หน่วยงานเจ้าภาพ"},
+        { num: 8, title: "กลุ่มที่ 2 • 2.6 ความหลากหลายทางชีวภาพและระบบนิเวศที่ดี", tag: "ประเด็น 2.6", note: "ประเด็น ความหลากหลายทางชีวภาพและระบบนิเวศที่ดี (กลุ่มที่ 2: องค์ประกอบเชิงเนื้อหา) พร้อมช่องว่าง ข้อเสนอ และแผนระดับชาติ/หน่วยงานเจ้าภาพ"},
+        { num: 9, title: "กลุ่มที่ 3 • 3.1 การเข้าถึงข้อมูลข่าวสาร", tag: "ประเด็น 3.1", note: "ประเด็น การเข้าถึงข้อมูลข่าวสาร (กลุ่มที่ 3: องค์ประกอบเชิงกระบวนการ) พร้อมช่องว่าง ข้อเสนอ และแผนระดับชาติ/หน่วยงานเจ้าภาพ"},
+        { num: 10, title: "กลุ่มที่ 3 • 3.2 การมีส่วนร่วมในกระบวนการตัดสินใจ", tag: "ประเด็น 3.2", note: "ประเด็น การมีส่วนร่วมในกระบวนการตัดสินใจ (กลุ่มที่ 3: องค์ประกอบเชิงกระบวนการ) พร้อมช่องว่าง ข้อเสนอ และแผนระดับชาติ/หน่วยงานเจ้าภาพ"},
+        { num: 11, title: "กลุ่มที่ 3 • 3.3 การเข้าถึงความยุติธรรมและการเยียวยา", tag: "ประเด็น 3.3", note: "ประเด็น การเข้าถึงความยุติธรรมและการเยียวยา (กลุ่มที่ 3: องค์ประกอบเชิงกระบวนการ) พร้อมช่องว่าง ข้อเสนอ และแผนระดับชาติ/หน่วยงานเจ้าภาพ"},
+        { num: 12, title: "กลุ่มที่ 3 • 3.4 การคุ้มครองนักปกป้องสิทธิมนุษยชนด้านสิ่งแวดล้อม (EHRDs)", tag: "ประเด็น 3.4", note: "ประเด็น การคุ้มครองนักปกป้องสิทธิมนุษยชนด้านสิ่งแวดล้อม (EHRDs) (กลุ่มที่ 3: องค์ประกอบเชิงกระบวนการ) พร้อมช่องว่าง ข้อเสนอ และแผนระดับชาติ/หน่วยงานเจ้าภาพ"},
+        { num: 13, title: "กลุ่มที่ 3 • 3.5 การให้ความรู้และความตระหนักรู้", tag: "ประเด็น 3.5", note: "ประเด็น การให้ความรู้และความตระหนักรู้ (กลุ่มที่ 3: องค์ประกอบเชิงกระบวนการ) พร้อมช่องว่าง ข้อเสนอ และแผนระดับชาติ/หน่วยงานเจ้าภาพ"},
+        { num: 14, title: "กลุ่มที่ 4 • 4.1 คุ้มครองกลุ่มที่อยู่ในสถานการณ์เปราะบาง", tag: "ประเด็น 4.1", note: "ประเด็น คุ้มครองกลุ่มที่อยู่ในสถานการณ์เปราะบาง (กลุ่มที่ 4: การคุ้มครองกลุ่มที่อยู่ในสถานการณ์เปราะบาง) พร้อมช่องว่าง ข้อเสนอ และแผนระดับชาติ/หน่วยงานเจ้าภาพ"},
+        { num: 15, title: "กลุ่มที่ 5 • 5.1 ยกระดับความรับผิดชอบภาคธุรกิจและสถาบันการเงิน", tag: "ประเด็น 5.1", note: "ประเด็น ยกระดับความรับผิดชอบภาคธุรกิจและสถาบันการเงิน (กลุ่มที่ 5: ความรับผิดชอบของภาคธุรกิจ) พร้อมช่องว่าง ข้อเสนอ และแผนระดับชาติ/หน่วยงานเจ้าภาพ"}
+      ],
       nhrct: [
         { num: 1, title: "หน้าปก: ข้อคิดเห็นฉบับสมบูรณ์ สำนักงาน กสม.", tag: "ส่วน ก–ข", note: "เอกสารฉบับนี้สังเคราะห์จากเวทีปฏิบัติการ 20–21 ส.ค. 2569 ของสำนักงาน กสม. ร่วมกับภาคีเครือข่าย ผู้เข้าร่วมประมาณ 110 คน (ภาครัฐ 20 หน่วยงาน, ประชาสังคม/ชุมชนประมาณ 20 องค์กร)" },
         { num: 2, title: "8 วิกฤตสิ่งแวดล้อมที่เชื่อมโยงสิทธิมนุษยชนในประเทศไทย", tag: "ส่วน ค.1", note: "ชี้ 8 ปัญหาหลักตั้งแต่ PM2.5, น้ำข้ามพรมแดน, กากอุตสาหกรรม, Greenwashing, อาหาร/เมล็ดพันธุ์, สิทธิชุมชนป่าไม้, เอเลียนสปีชีส์ ถึง EEC/SEC" },
@@ -2395,7 +2694,7 @@
     ];
 
     let activeDeck = "meeting";
-    let slideByDeck = { meeting: 1, excel: 1, nhrct: 1 };
+    let slideByDeck = { meeting: 1, excel: 1, nhrct: 1, screen: 1 };
     let detailItems = [];
     let detailSector = "ทั้งหมด";
     let detailMode = "excel";
@@ -2974,7 +3273,7 @@
       activeDeck = deck;
       const activeCls = "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition bg-gold-400 text-forest-950 shadow-sm";
       const idleCls = "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition bg-forest-800/80 text-white/85 hover:bg-forest-700 hover:text-white border border-forest-700";
-      ["meeting", "excel", "nhrct"].forEach(k => {
+      ["meeting", "excel", "nhrct", "screen"].forEach(k => {
         const el = document.getElementById("tab-" + k);
         if (el) el.className = (k === deck) ? activeCls : idleCls;
       });
