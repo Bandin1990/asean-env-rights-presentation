@@ -326,6 +326,19 @@
     @media (max-width: 1023px) { .scr-grid.even, .scr-grid.three { grid-template-columns: minmax(0, 1fr); } }
     .cover-br { display: none; }
     html.presenting .cover-br { display: inline; }
+    /* minutes banner on meeting cover */
+    .minutes-banner { margin-top: 1rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; padding: 1.1rem 1.35rem; border: 1px solid rgba(226,166,59,.7); border-left-width: 5px; border-radius: 6px; background: rgba(255,255,255,.06); }
+    .minutes-banner .mb-text { flex: 1 1 22rem; min-width: 0; }
+    .minutes-banner .deck-no { font-size: .8rem; font-weight: 600; letter-spacing: .02em; color: #E2A63B; }
+    .minutes-banner h2 { font-size: 1.2rem; font-weight: 700; line-height: 1.45; color: #fff; margin: .3rem 0 .35rem; }
+    .minutes-banner p { font-size: .94rem; color: rgba(255,255,255,.82); }
+    .minutes-banner .mb-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+    .minutes-banner .slide-link-btn { margin-top: 0; padding: .6rem 1.1rem; font-size: 1rem; border: 1px solid rgba(255,255,255,.3); }
+    .minutes-banner .slide-link-btn.is-pdf { background: #E2A63B; color: #0D211A !important; border-color: #E2A63B; }
+    .minutes-banner .slide-link-btn.is-pdf:hover { background: #F5DFB0; border-color: #F5DFB0; }
+    html.presenting .minutes-banner { display: none; }
+    /* keep clear of the QR code pinned to the cover's bottom-right corner */
+    @media (min-width: 768px) { .minutes-banner { margin-right: 11.25rem; } }
     html.presenting section[data-deck="meeting"] > div { padding-top: 3.5rem !important; }
     html.presenting section[data-deck="meeting"] .deck-card { padding: .65rem .9rem !important; }
     html.presenting section[data-deck="meeting"] .deck-card p { font-size: .8rem; line-height: 1.35; }
@@ -592,6 +605,19 @@
               </div>
               <div class="deck-go"><span>เปิดเว็บไซต์ (แท็บใหม่)</span><i data-lucide="arrow-up-right" class="w-4 h-4"></i></div>
             </a>
+          </div>
+
+          <!-- Minutes of the meeting (links to Drive) -->
+          <div class="minutes-banner">
+            <div class="mb-text">
+              <span class="deck-no">ผลการประชุม</span>
+              <h2>รายงานการประชุมหารือการขับเคลื่อนแผนระดับชาติด้านสิทธิในสิ่งแวดล้อมที่ดี</h2>
+              <p>บันทึกสาระสำคัญและข้อสรุปของที่ประชุมเมื่อวันที่ 17 ธันวาคม 2569 (10 หน้า)</p>
+            </div>
+            <div class="mb-actions">
+              <a href="https://drive.google.com/file/d/1vE0NuvxO1bWSjWiL80v5f3UIUyve0_fe/view" target="_blank" rel="noopener noreferrer" class="slide-link-btn is-pdf">อ่านรายงาน (PDF)<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+              <a href="https://drive.google.com/file/d/1tP86XLbkFH4v2Wynz6ECmZY43BAmB4YD/view" target="_blank" rel="noopener noreferrer" class="slide-link-btn">ไฟล์ Word<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            </div>
           </div>
         </div>
       </div>
